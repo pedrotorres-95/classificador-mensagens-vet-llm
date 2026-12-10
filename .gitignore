@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__
+conceitos_aprendizado_erros.txt
+saida.json

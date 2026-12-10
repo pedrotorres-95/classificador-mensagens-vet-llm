@@ -1,0 +1,31 @@
+id,mensagem,categoria
+1,"Boa tarde! Queria marcar uma consulta pro meu cachorro, ele ta coçando muito a orelha. Tem horário amanhã de manhã?",agendamento
+2,"oi, quanto custa a castração de gata?",duvida_administrativa
+3,"MEU CACHORRO COMEU CHOCOLATE AGORA, O QUE EU FAÇO??? to indo ai",emergencia
+4,"Bom dia, paguei o exame ontem no pix mas não recebi o comprovante, podem me mandar?",financeiro
+5,Vcs atendem coelho?,duvida_administrativa
+6,"Preciso remarcar a vacina da Mel que era sexta, pode ser segunda?",agendamento
+7,"minha gata não faz xixi desde ontem e fica tentando na caixinha, ta miando muito",emergencia
+8,Oi! Vocês parcelam cirurgia no cartão? Em quantas vezes?,duvida_administrativa
+9,Qual o horário de funcionamento de domingo?,duvida_administrativa
+10,"Quero agendar banho e tosa pro Thor, shih tzu",agendamento
+11,"Bom dia. A nota fiscal da consulta veio com o CPF errado, como faço pra corrigir?",financeiro
+12,o resultado do hemograma do Bob já saiu?,duvida_administrativa
+13,"Meu cachorro foi atropelado, está sangrando pela boca. Vocês estão abertos agora?",emergencia
+14,"Oi, a veterinária passou um remédio de 12 em 12 horas mas esqueci de dar de manhã. Dou agora ou espero a próxima?",duvida_clinica
+15,Tem como agendar retorno com a mesma doutora que atendeu semana passada?,agendamento
+16,"Fui cobrado duas vezes no cartão pela mesma consulta, preciso do estorno",financeiro
+17,"meu filhote de 2 meses ta vomitando desde cedo e não quer comer nada, ta bem molinho",emergencia
+18,Vocês fazem ultrassom? Precisa marcar ou é por ordem de chegada?,duvida_administrativa
+19,"Boa noite, queria saber se dá pra pagar a internação em duas partes, uma agora e outra quando ele tiver alta",duvida_administrativa
+20,"O Pipoca teve uma convulsão agora a pouco, durou uns 2 minutos, ele parece estar voltando ao normal",emergencia
+21,Quais documentos preciso levar na primeira consulta?,duvida_administrativa
+22,"Oi! Gostaria de marcar consulta, mas antes queria saber o valor da consulta de rotina",agendamento
+23,Minha cadela pariu ontem e um dos filhotes não está mamando. Isso é normal?,emergencia
+24,Podem me enviar o boleto do plano de saúde pet desse mês? Não chegou no email,financeiro
+25,"Quero cancelar o agendamento de hoje às 15h, não vou conseguir ir",agendamento
+26,meu gato ta respirando de boca aberta e a gengiva ta meio roxa,emergencia
+27,A ração que a doutora indicou vocês vendem aí ou tenho que comprar em outro lugar?,duvida_administrativa
+28,"Oi, aceita pet com plano de outra empresa?",duvida_administrativa
+29,"Levei meu cachorro aí semana passada e ele piorou depois do remédio, está com diarreia com sangue",emergencia
+30,bom dia,outro
