@@ -15,7 +15,7 @@ A stack utilizada foi `Python`, o `Groq` com o modelo `qwen/qwen3.8-27b`, `Pydan
 - `avaliar.py` - roda a classificação em todas as mensagens, calcula a taxa de acertos e exporta o relatório.
 - `resultados/` - armazena o resultado das classificações.
 
-## Configuração e Váriaveis de Ambiente
+## Configuração e Variáveis de Ambiente
 
 Basta criar um arquivo `.env` baseado no `.env.example` com a variável `GROQ_API_KEY`.
 
