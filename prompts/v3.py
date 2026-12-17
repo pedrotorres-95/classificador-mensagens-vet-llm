@@ -27,7 +27,6 @@ Caso a mensagem contenha duas intenções claras, você sempre irá classificar 
 # Formato de Saída
 Responda de forma direta em no máximo duas frases curtas, sem repetir as perguntas.
 Você deve retornar um JSON puro válido contendo a justificativa (justificativa: uma análise prévia em duas perguntas rápidas antes de classificar a mensagem em categoria_ia: 1. Há algum sintoma/situação com risco de piora grave ou risco de vida nas próximas horas (mesmo que o tutor pareça calmo ou faça uma pergunta)? 2. Qual é a intenção principal da mensagem (e ela é sequer de um tutor/cliente do hospital)? A segunda pergunta só deve ser levada em consideração caso a primeira seja negativa.) e a categoria (categoria_ia: uma das seis categorias listadas acima).
-Nunca use markdown/crases ou qualquer texto fora das chaves.
 O formato deve ser exatamente esse do exemplo abaixo:
 
 {

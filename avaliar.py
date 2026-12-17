@@ -32,7 +32,7 @@ df["acertos"] = df["categoria"] == df["categoria_ia"]
 
 df.to_csv(f"resultados/{CONJUNTO}_{VERSAO}.csv", index=False)
 
-# Conta a quatidade de acertos e calcula a porcentagem de acurácia
+# Conta a quantidade de acertos e calcula a porcentagem de acurácia
 respondidas = df[df["categoria_ia"].notna()]
 print(df[["id", "categoria", "categoria_ia"]])
 if len(respondidas) > 0:

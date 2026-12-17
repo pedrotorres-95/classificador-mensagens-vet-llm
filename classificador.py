@@ -2,7 +2,7 @@ import os
 import time
 
 from dotenv import load_dotenv
-from groq import Groq, GroqError
+from groq import APIConnectionError, Groq, GroqError, RateLimitError
 from pydantic import ValidationError
 
 from schema import ClassificarMensagem
@@ -24,7 +24,7 @@ def classificar_mensagem(texto, system_prompt):
                 model="qwen/qwen3.8-27b",
                 temperature=0,  # trava o modelo para ser o mais determinístico possível
                 reasoning_effort="none",  # desliga o pensamento oculto do modelo
-                max_completion_tokens=150,  # limita a resposta do modelo
+                max_completion_tokens=300,  # dar margem para o buffer do modo strict não truncar a justificativa
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": texto},
@@ -38,6 +38,7 @@ def classificar_mensagem(texto, system_prompt):
                     },
                 },
             )
+
             texto_json = resposta.choices[0].message.content
             texto_validado = ClassificarMensagem.model_validate_json(texto_json)
             return texto_validado
@@ -46,7 +47,7 @@ def classificar_mensagem(texto, system_prompt):
             print(f"JSON fora do padrão esperado: {erro}")
             return None
 
-        except GroqError as erro:
+        except (RateLimitError, APIConnectionError) as erro:
             if tentativa < max_tentativas - 1:
                 espera = 15 * (tentativa + 1)
                 print(f"API recusou. Nova tentativa em {espera}s...")
@@ -55,6 +56,16 @@ def classificar_mensagem(texto, system_prompt):
                 print(
                     f"Falha definitiva ao comunicar com o serviço externo após {max_tentativas} tentativas: {erro}"
                 )
+
+        except GroqError as erro:
+            if ("json_validate_failed" in str(erro)) and (
+                tentativa < max_tentativas - 1
+            ):
+                continue
+            else:
+                print(f"Falha definitiva ao comunicar com o serviço externo:{erro}")
+                return None
+
     return None
 
 
@@ -62,7 +73,8 @@ if __name__ == "__main__":
     from prompts import v3
 
     resultado = classificar_mensagem(
-        "Meu cachorro está com diarreia há 3 dias", v3.SYSTEM_PROMPT
+        "Quero agendar banho e tosa pro Thor, shih tzu",
+        v3.SYSTEM_PROMPT,
     )
 
     if resultado is not None:

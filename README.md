@@ -2,7 +2,16 @@
 
 ## Sobre o Projeto
 
-Este projeto realiza a classificação, por meio de um modelo de Inteligência Artificial, de mensagens fictícias, enviadas por tutores de animais ao canal de atendimento de um hospital veterinário, em 6 categorias: `emergencia`, `duvida_clinica`, `duvida_administrativa`, `financeiro`, `agendamento` e `outro`.
+Este projeto realiza a classificação de mensagens, por meio de um modelo de Inteligência Artificial, enviadas por tutores de animais ao canal de atendimento de um hospital veterinário, em 6 categorias (em ordem de prioridade): `emergencia`, `duvida_clinica`, `financeiro`, `agendamento`, `duvida_administrativa` e `outro`. Todas as 60 mensagens são sintéticas (geradas por IA e rotuladas por mim), o que caracteriza uma limitação, pois dados sintéticos costumam ser mais limpos e bem estruturados que mensagens reais.
+
+- `emergencia`: Quando a mensagem representar um risco de vida ou piora grave nas próximas horas, use o tutor palavras de urgência ou não, tenha em mente que quadros que são considerados leves ou não urgentes em animais adultos podem ser extremamente graves em filhotes, que possuem reservas hídricas/energéticas muito baixas, quadros agudos podem evoluir para risco de morte muito rapidamente.
+- `duvida_clinica`: Quando a mensagem for uma pergunta sobre saúde, sintoma ou tratamento que exija a avaliação de um veterinário, sem sinal de emergência.
+- `financeiro`: Quando a mensagem se tratar de uma transação que já aconteceu ou já foi emitida (pagamento feito, cobrança, estorno, nota fiscal, boleto enviado). Perguntas sobre formas de pagamento ou preço de procedimentos antes de qualquer transação são classificadas como duvida_administrativa.
+- `agendamento`: Quando a mensagem for sobre marcar, remarcar ou cancelar consulta, exame, vacina, banho ou tosa.
+- `duvida_administrativa`: Quando a mensagem pedir informação sobre o funcionamento do hospital: horário, serviços, documentos, preço sem pedido de agendamento e resultado de exame.
+- `outro`: Mensagem sem intenção identificável ou fora do escopo.
+
+## Stack do Projeto
 
 A stack utilizada foi `Python`, o `Groq` com o modelo `qwen/qwen3.8-27b`, `Pydantic` e `Pandas`.
 
@@ -64,4 +73,8 @@ python avaliar.py
 - Resultado e limitações sinceras:
     - Subiu o `teste` de `90.0%` para `96.7%` (salvou o cão picado do ID 36 e passou a ler "molinho" como apatia no ID 17).
     - Onde ainda falha (IDs 23 e 31): nos dois únicos erros, a IA identificou o risco grave na justificativa (hipoglicemia e obstrução/torção), mas como o tutor terminou com pergunta calma ("Isso é normal?"/"Pode ser gases?"), o formato de pergunta puxou `duvida_clinica`.
-    - Autocrítica metodológica: (1) a `v3` mudou 3 coisas juntas no prompt/schema, impedindo isolar o efeito exato de cada uma, (2) o `teste` deixou de ser 100% independente na `v3` porque o erro do ID 60 inspirou a pergunta "é cliente?", e (3) sob `max_completion_tokens=150` + `strict=True`, justificativas mais longas têm o final truncado pela API para fechar o JSON válido.
+    - Autocrítica metodológica: (1) a `v3` mudou 3 coisas juntas no prompt/schema, impedindo isolar o efeito exato de cada uma, (2) o `teste` deixou de ser 100% independente na `v3` porque o erro do ID 60 inspirou a pergunta "é cliente?", e (3) com `max_completion_tokens=150` + `strict=True`, a margem reservada pela API (~100 tokens para garantir o fechamento do JSON) cortava as frases em ~134 caracteres (`finish_reason="stop"`, ~54 tokens) e fazia o Qwen vazar tokens chineses no fechamento. Subir o teto para `300` eliminou 100% dos cortes e ideogramas (gastando ~57 tokens reais) e manteve o placar em `29/30`, provando que os 2 erros não eram causados pelo corte.
+
+## Próximos Passos
+
+- Para resolver os IDs 23 e 31, adicionarei um campo `risco_nas_proximas_horas: bool` no schema e irei mover a regra de segurança do prompt para o código Python (se `True`, o código força `emergencia`), deixando para o modelo a interpretação do texto e para o código a garantia determinística da regra crítica.
