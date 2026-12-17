@@ -1,0 +1,31 @@
+id,mensagem,categoria
+31,"Meu cachorro tentou vomitar várias vezes mas não sai nada, e a barriga dele parece mais dura que o normal. Pode ser gases?",emergencia
+32,"Meu cachorro vomitou uma vez hoje de manhã depois de comer grama, mas está brincando e comendo normal. Preciso me preocupar?",duvida_clinica
+33,"A Luna comeu uns comprimidos de paracetamol que caíram no chão, acho que uns dois. Gato pode tomar isso?",emergencia
+34,"A gata está espirrando há uns dias, mas come e brinca normal. Precisa levar?",duvida_clinica
+35,Ela está fazendo força pra parir há umas 3 horas e ainda não saiu nenhum filhote. É normal demorar assim?,emergencia
+36,Meu cachorro foi picado por algum bicho no jardim e a cara dele está inchando bastante. Tem algum remédio que eu possa dar em casa?,emergencia
+37,Ele está se coçando bastante e perdendo pelo numa parte da pata. Será que é fungo?,duvida_clinica
+38,Meu cachorro ficou esperando no carro uns 40 minutos e agora está ofegante e babando muito. Deixo ele descansar?,emergencia
+39,"Minha cachorra tomou a vacina ontem e hoje está mais quietinha que o normal, isso é esperado?",duvida_clinica
+40,"O gato caiu da janela do 4º andar, parece bem, só está quietinho. Preciso levar?",emergencia
+41,Minha gata idosa parou de comer há 3 dias e hoje notei os olhos meio amarelados. Tem como marcar pra semana que vem?,emergencia
+42,"Achei meu cachorro mexendo no veneno de rato da garagem, não sei se ele comeu. Ele parece normal. Fico só observando?",emergencia
+43,Qual a melhor idade para castrar um filhote macho?,duvida_clinica
+44,Meu gato de 12 anos está bebendo bem mais água que antes nas últimas semanas. Isso é sinal de alguma coisa?,duvida_clinica
+45,"Quero marcar a vacina antirrábica do meu filhote, tem vaga no sábado?",agendamento
+46,Consigo encaixar um exame de sangue amanhã cedo? Ele já vai estar em jejum,agendamento
+47,Preciso desmarcar o retorno da Nina de quinta,agendamento
+48,Quanto fica a consulta com o dermatologista? Se tiver horário essa semana já quero marcar,agendamento
+49,Vocês têm plantão 24h?,duvida_administrativa
+50,O laudo do raio-x da Bela já ficou pronto?,duvida_administrativa
+51,Aceitam pagamento por Pix ou só cartão?,duvida_administrativa
+52,Qual unidade fica mais perto do centro?,duvida_administrativa
+53,Vocês vendem antipulgas aí na recepção?,duvida_administrativa
+54,O valor da internação no recibo está diferente do que me passaram no orçamento,financeiro
+55,"Já fiz a transferência do restante da cirurgia, segue o comprovante",financeiro
+56,Recebi uma cobrança de uma consulta que eu tinha cancelado,financeiro
+57,"Preciso da segunda via do boleto do plano, venceu ontem",financeiro
+58,"Obrigado pelo atendimento de ontem, a equipe foi ótima!",outro
+59,👍,outro
+60,Vocês estão contratando auxiliar veterinário?,outro
