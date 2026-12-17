@@ -8,7 +8,7 @@ from prompts import v1, v2, v3
 PROMPTS = {"v1": v1.SYSTEM_PROMPT, "v2": v2.SYSTEM_PROMPT, "v3": v3.SYSTEM_PROMPT}
 
 VERSAO = "v3"
-CONJUNTO = "teste"
+CONJUNTO = "dev"
 
 
 def avaliar_linha(mensagem):
