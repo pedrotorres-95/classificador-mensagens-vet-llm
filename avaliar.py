@@ -3,9 +3,9 @@ import time
 import pandas as pd
 
 from classificador import classificar_mensagem
-from prompts import v1, v2, v3
+from prompts import v3
 
-PROMPTS = {"v1": v1.SYSTEM_PROMPT, "v2": v2.SYSTEM_PROMPT, "v3": v3.SYSTEM_PROMPT}
+PROMPTS = {"v3": v3.SYSTEM_PROMPT}
 
 VERSAO = "v3"
 CONJUNTO = "dev"

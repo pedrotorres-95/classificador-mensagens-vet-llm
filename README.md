@@ -31,6 +31,8 @@ Basta criar um arquivo `.env` baseado no `.env.example` com a variável `GROQ_AP
 
 ## Como rodar e avaliar localmente
 
+Ajustar a constante `CONJUNTO` (`"dev"` ou `"teste"`) e `VERSAO` no topo de `avaliar.py` antes de executar `python avaliar.py`.
+
 ```
 .\.venv\Scripts\activate 
 pip install -r requirements.txt
@@ -50,6 +52,8 @@ python avaliar.py
 | `v2` | `teste` (cego) | 27/30 (90.0%) | 2/8 | 0 |
 | `v3` | `dev` | 29/30 (96.7%) | 1/8 | 0 |
 | `v3` | `teste` | 29/30 (96.7%) | 1/8 | 0 |
+
+*Nota: `v1` e `v2` no commit `455496a` e `v3` na versão atual do repositório*
 
 ## Principais Achados e Limitações
 
@@ -73,7 +77,8 @@ python avaliar.py
 - Resultado e limitações sinceras:
     - Subiu o `teste` de `90.0%` para `96.7%` (salvou o cão picado do ID 36 e passou a ler "molinho" como apatia no ID 17).
     - Onde ainda falha (IDs 23 e 31): nos dois únicos erros, a IA identificou o risco grave na justificativa (hipoglicemia e obstrução/torção), mas como o tutor terminou com pergunta calma ("Isso é normal?"/"Pode ser gases?"), o formato de pergunta puxou `duvida_clinica`.
-    - Autocrítica metodológica: (1) a `v3` mudou 3 coisas juntas no prompt/schema, impedindo isolar o efeito exato de cada uma, (2) o `teste` deixou de ser 100% independente na `v3` porque o erro do ID 60 inspirou a pergunta "é cliente?", e (3) com `max_completion_tokens=150` + `strict=True`, a margem reservada pela API (~100 tokens para garantir o fechamento do JSON) cortava as frases em ~134 caracteres (`finish_reason="stop"`, ~54 tokens) e fazia o Qwen vazar tokens chineses no fechamento. Subir o teto para `300` eliminou 100% dos cortes e ideogramas (gastando ~57 tokens reais) e manteve o placar em `29/30`, provando que os 2 erros não eram causados pelo corte.
+    - Autocrítica metodológica: (1) a `v3` mudou 3 coisas juntas no prompt/schema, impedindo isolar o efeito exato de cada uma, (2) o `teste` deixou de ser 100% independente na `v3` porque o erro do ID 60 inspirou a pergunta "é cliente?", e (3) com `max_completion_tokens=150` + `strict=True`, a hipótese mais provável é que a API reserve uma margem interna (~100 tokens para garantir o fechamento do JSON) cortando as frases em ~134 caracteres (`finish_reason="stop"`, ~54 tokens) e fazia o Qwen vazar tokens chineses no fechamento. Subir o teto para `300` eliminou 100% dos cortes e ideogramas (gastando ~57 tokens reais) e manteve o placar em `29/30`, provando que os 2 erros não eram causados pelo corte.
+    - Nos IDs 9, 28 e 49, o modelo copiou literalmente a justificativa do único exemplo do prompt ("...horário de funcionamento..."), inclusive no ID 28, que perguntava sobre plano de saúde. Mostrando a ancoragem por one-shot, justificando o uso de exemplos variados futuramente.
 
 ## Próximos Passos
 
